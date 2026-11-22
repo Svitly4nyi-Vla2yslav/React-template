@@ -9,8 +9,9 @@ import './i18n';
 import 'modern-normalize/modern-normalize.css';
 import { LanguageProvider } from './components/LanguageSwitcher/LanguageContext';
 
-// Створює єдиний React-root, підключає глобальні стилі й BrowserRouter,
+// Створює єдиний React-root, підключає глобальні стилі й BrowserRouter із кореневим basename,
 // а LanguageProvider надає вибрану локаль усьому дереву шаблону.
+// StrictMode у development може повторно викликати lifecycle/effect-перевірки; production-рендер від цього не дублюється.
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <Global styles={GlobalStyle} />
